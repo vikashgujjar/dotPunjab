@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Arial Narrow, Arial, Helvetica, sans-serif"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffe6d5"/><stop offset="1" stop-color="#ffc9a8"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#g)"/>
+<g transform="translate(860 60)">
+<circle cx="-40" cy="160" r="30" fill="#f2a541"/><circle cx="-90" cy="170" r="24" fill="#e8873a"/><circle cx="300" cy="170" r="26" fill="#f2a541"/>
+<rect x="0" y="40" width="260" height="150" rx="6" fill="#C8101E"/><rect x="0" y="40" width="260" height="34" rx="6" fill="#9e0c17"/>
+<rect x="118" y="40" width="24" height="150" fill="#f6c453"/><path d="M130 40c-30-40-70-30-60-5 8 18 60 5 60 5zm0 0c30-40 70-30 60-5-8 18-60 5-60 5z" fill="#f6c453"/></g>
+<text x="64" y="84" fill="#9e0c17" font-size="22" font-weight="700" letter-spacing="5">SAANJH SWEETS</text>
+<text x="64" y="150" fill="#3b0d10" font-size="58" font-weight="800">Wedding season gift boxes</text>
+<text x="64" y="196" fill="#5a2a1c" font-size="26">Pinni, barfi and dry-fruit boxes, packed fresh for your guests</text>
+<rect x="64" y="222" width="260" height="52" rx="3" fill="#1f8f4e"/><text x="194" y="256" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">Order on WhatsApp →</text></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="Arial Narrow, Arial, Helvetica, sans-serif"><rect width="900" height="300" fill="#0f3d2e"/>
+<g fill="none" stroke="#3ccf8e" stroke-width="2" opacity=".35"><circle cx="760" cy="150" r="70"/><circle cx="760" cy="150" r="110"/><circle cx="760" cy="150" r="150"/></g>
+<rect x="715" y="115" width="90" height="62" rx="4" fill="#3ccf8e"/><rect x="700" y="177" width="120" height="8" rx="3" fill="#3ccf8e"/>
+<text x="50" y="74" fill="#3ccf8e" font-size="18" font-weight="700" letter-spacing="4">PUNJAB SKILLS ACADEMY</text>
+<text x="50" y="132" fill="#fff" font-size="44" font-weight="800">Weekend courses in</text>
+<text x="50" y="180" fill="#fff" font-size="44" font-weight="800">digital skills</text>
+<text x="50" y="216" fill="#fff" opacity=".8" font-size="20">Design · Video editing · Accounts software</text>
+<rect x="50" y="236" width="170" height="42" rx="3" fill="#3ccf8e"/><text x="135" y="264" text-anchor="middle" fill="#0f3d2e" font-size="19" font-weight="800">Enrol today →</text></svg>

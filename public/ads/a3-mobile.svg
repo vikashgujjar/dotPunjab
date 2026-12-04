@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" font-family="Arial Narrow, Arial, Helvetica, sans-serif"><rect width="600" height="200" fill="#0b0b0b"/><rect width="600" height="200" fill="#5a0a10" opacity=".55"/>
+<circle cx="90" cy="100" r="52" fill="none" stroke="#C8101E" stroke-width="7"/>
+<g fill="#C8101E"><circle cx="90" cy="66" r="11"/><circle cx="121" cy="90" r="11"/><circle cx="109" cy="128" r="11"/><circle cx="71" cy="128" r="11"/><circle cx="59" cy="90" r="11"/></g>
+<text x="172" y="62" fill="#fff" font-size="16" font-weight="700" letter-spacing="4">REEL TALKIES</text>
+<text x="172" y="104" fill="#fff" font-size="30" font-weight="800">Recliner seats. Weekday offers.</text>
+<rect x="172" y="128" width="160" height="40" rx="3" fill="#C8101E"/><text x="252" y="155" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">Book tickets →</text></svg>
