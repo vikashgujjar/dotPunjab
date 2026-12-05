@@ -119,6 +119,7 @@ export interface Chart<T> {
 export interface WeeklyPicks {
   weekStart: string;
   weekLabel: string;
+  punjabi: Movie;
   hindi: Movie;
   english: Movie;
 }

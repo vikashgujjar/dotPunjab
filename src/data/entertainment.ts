@@ -192,4 +192,5 @@ export const charts = {
   },
 };
 
-export const weeklyPickIds = { hindi: 201, english: 301 };
+/** This week's picks: the #1 film of each language chart. */
+export const weeklyPickIds = { punjabi: 101, hindi: 201, english: 301 };

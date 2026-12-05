@@ -138,6 +138,7 @@ export async function getWeeklyPicks(): Promise<WeeklyPicks> {
   return {
     weekStart: WEEK_START,
     weekLabel: WEEK_LABEL,
+    punjabi: movies.find((m) => m.id === weeklyPickIds.punjabi)!,
     hindi: movies.find((m) => m.id === weeklyPickIds.hindi)!,
     english: movies.find((m) => m.id === weeklyPickIds.english)!,
   };

@@ -77,6 +77,10 @@ export const dict: Record<string, Entry> = {
   "Latest Headlines": { pa: "ਤਾਜ਼ਾ ਸੁਰਖ਼ੀਆਂ", hi: "ताज़ा सुर्ख़ियाँ" },
   "Dot Punjab Weekly Picks": { pa: "ਡੌਟ ਪੰਜਾਬ ਹਫ਼ਤਾਵਾਰੀ ਚੋਣ", hi: "डॉट पंजाब साप्ताहिक पसंद" },
   "Top Movies This Week": { pa: "ਇਸ ਹਫ਼ਤੇ ਦੀਆਂ ਟੌਪ ਫ਼ਿਲਮਾਂ", hi: "इस हफ़्ते की टॉप फ़िल्में" },
+  "Punjabi Pick": { pa: "ਪੰਜਾਬੀ ਚੋਣ", hi: "पंजाबी पसंद" },
+  "View Punjabi Top 5": { pa: "ਪੰਜਾਬੀ ਟੌਪ 5 ਵੇਖੋ", hi: "पंजाबी टॉप 5 देखें" },
+  "Now Showing": { pa: "ਹੁਣ ਚੱਲ ਰਹੀਆਂ", hi: "अभी दिखाई जा रही" },
+  "Weekly Picks": { pa: "ਹਫ਼ਤਾਵਾਰੀ ਚੋਣ", hi: "साप्ताहिक पसंद" },
   "Hindi Pick": { pa: "ਹਿੰਦੀ ਚੋਣ", hi: "हिंदी पसंद" },
   "English Pick": { pa: "ਅੰਗਰੇਜ਼ੀ ਚੋਣ", hi: "अंग्रेज़ी पसंद" },
   "View Hindi Top 5": { pa: "ਹਿੰਦੀ ਟੌਪ 5 ਵੇਖੋ", hi: "हिंदी टॉप 5 देखें" },
@@ -151,6 +155,7 @@ export const dict: Record<string, Entry> = {
     pa: "ਇਸ਼ਤਿਹਾਰਾਂ ਅਤੇ ਸਪਾਂਸਰਡ ਸਮੱਗਰੀ ਉੱਤੇ ਹਮੇਸ਼ਾ ਨਿਸ਼ਾਨ ਹੁੰਦਾ ਹੈ।",
     hi: "विज्ञापन और प्रायोजित सामग्री पर हमेशा लेबल होता है।",
   },
+  "Back to top": { pa: "ਉੱਪਰ ਜਾਓ", hi: "ऊपर जाएँ" },
 };
 
 /** Plain-string translation, for attributes (placeholder, aria-label) in client components. */

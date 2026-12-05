@@ -2,25 +2,6 @@ import type { AdPage, AdSlotId, Advertisement, CategorySlug } from "@/types/cont
 import { T } from "@/components/i18n/T";
 import { getAd } from "@/services/content";
 
-/**
- * Reusable advertising slot (A1–A5).
- *
- * - Renders NOTHING when the slot is unbooked, paused or expired (brief §10).
- * - Serves a separate mobile creative below 768px — never a squeezed desktop
- *   poster (brief sheet 3).
- * - width/height on <img> and <source> reserve space, so there is no layout
- *   jump when the creative loads.
- * - Always labelled "Advertisement" or "Sponsored"; external links open in a
- *   new tab with rel="sponsored".
- *
- * Impression/click tracking is added with the Laravel Ads Manager (Phase 3–4).
- *
- * `variant` (presentation only):
- *  - "plain" (default): label + creative, as on Phase 2 pages;
- *  - "band": a full-width banner (creative only, label tag on its corner) (homepage A1/A4). The whole band lives
- *    inside this component, so an unbooked slot leaves no frame and no gap;
- *  - "card": a framed card for sidebar/sponsor placements (A2/A3).
- */
 export type AdVariant = "plain" | "band" | "card";
 
 export async function AdSlot({
