@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronRight, Search, X } from "lucide-react";
 import { Logo } from "@/components/common/Logo";
 import { SocialLinks } from "@/components/common/SocialIcon";
-import { categories, footerSocial, mainNav, quickLinks } from "@/lib/site";
+import { categories, footerSocial, headerSocial, mainNav, quickLinks } from "@/lib/site";
 import { tr } from "@/lib/i18n";
 import { T } from "@/components/i18n/T";
 import { useLocale } from "@/components/i18n/locale";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { isActive } from "./MainNav";
+import { PunjabMap } from "./PunjabMap";
 
 const topicAnchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -44,22 +45,24 @@ function MenuGlyph() {
  * (Tailwind only).
  *  - Top bar: a dark slanted nameplate (menu + logo) echoing the desktop
  *    masthead, then search and a glossy Join Free on frosted white.
+ *  - While scrolling (client correction 08): the bar turns black and slims from
+ *    64 to 56px, and Join Free gives way to the social icons (from 640px both
+ *    show). Very narrow phones show fewer icons; the menu always has all six.
  *  - Expanding glass search bar.
- *  - Section strip: swipeable chips; the current section is a glossy red pill
- *    and is scrolled into view automatically.
+ *  - The menu opens only from the hamburger button (client request).
  *  - Drawer: frosted panel with a dark nameplate header, numbered sections,
  *    topic chips, Breaking with a live pulse, languages, and a glossy CTA.
  */
 export function MobileHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
   const pathname = usePathname();
   const locale = useLocale();
   const t = (x: string) => tr(x, locale);
   const searchRef = useRef<HTMLInputElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const stripRef = useRef<HTMLUListElement>(null);
 
   // Close everything on navigation.
   const [lastPath, setLastPath] = useState(pathname);
@@ -69,17 +72,17 @@ export function MobileHeader() {
     setSearchOpen(false);
   }
 
+  // Compact black bar once the page has moved. Two thresholds, so it cannot flicker.
+  useEffect(() => {
+    const onScroll = () => setStuck((on) => window.scrollY > (on ? 8 : 48));
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (searchOpen) searchRef.current?.focus();
   }, [searchOpen]);
-
-  // Keep the current section chip visible in the strip (horizontal only, no page jump).
-  useEffect(() => {
-    const strip = stripRef.current;
-    const active = strip?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!strip || !active) return;
-    strip.scrollTo({ left: active.offsetLeft - strip.clientWidth / 2 + active.offsetWidth / 2, behavior: "smooth" });
-  }, [pathname]);
 
   // Lock scroll, close on Escape, keep focus inside the drawer.
   useEffect(() => {
@@ -114,21 +117,34 @@ export function MobileHeader() {
   }, [menuOpen]);
 
   return (
-    <div data-site-chrome className="sticky top-0 z-50 lg:hidden">
-      <header className="relative border-b border-ink/[0.06] bg-white/85 shadow-[0_10px_24px_-18px_rgb(20_20_40/0.4)] backdrop-blur-xl backdrop-saturate-150">
+    <div data-site-chrome data-stuck={stuck} className="sticky top-0 z-50 lg:hidden">
+      {/* The height lost while scrolling is kept as margin, so the page never jumps. */}
+      <header
+        className={`relative border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,margin,box-shadow] duration-300 ${
+          stuck
+            ? "mb-2 border-brand bg-ink shadow-[0_14px_30px_-16px_rgb(0_0_0/0.7)]"
+            : "border-ink/[0.06] bg-white/85 shadow-[0_10px_24px_-18px_rgb(20_20_40/0.4)]"
+        }`}
+      >
         {/* ── Top bar ─────────────────────────────────────────── */}
-        <div className="container-site relative flex h-16 items-center gap-2">
+        <div className={`container-site relative flex items-center gap-2 transition-[height] duration-300 ${stuck ? "h-14" : "h-16"}`}>
           {/* dark slanted nameplate behind menu + logo (bleeds to the left edge) */}
           <div
             aria-hidden
-            className="absolute inset-y-0 -left-[100vw] w-[calc(100vw+11rem)] overflow-hidden bg-ink [clip-path:polygon(0_0,100%_0,calc(100%_-_26px)_100%,0_100%)] sm:w-[calc(100vw+12.5rem)]"
+            className={`absolute inset-y-0 -left-[100vw] overflow-hidden bg-ink transition-[width] duration-300 [clip-path:polygon(0_0,100%_0,calc(100%_-_26px)_100%,0_100%)] ${
+              stuck ? "w-[calc(100vw+9.9rem)] sm:w-[calc(100vw+11rem)]" : "w-[calc(100vw+11rem)] sm:w-[calc(100vw+12.5rem)]"
+            }`}
           >
             <div className="absolute inset-0 bg-[radial-gradient(40%_140%_at_96%_100%,rgb(215_25_32/0.5),transparent_70%)]" />
             <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent" />
+            {/* looping Punjab map behind the logo, clear of the menu button */}
+            <PunjabMap className="top-0.5 right-[110px] h-[60px] [--pb-from:42px] [--pb-to:98px]" />
           </div>
           <span
             aria-hidden
-            className="absolute inset-y-0 left-[calc(11rem-26px)] w-[34px] bg-gradient-to-b from-[#ff4a4f] to-brand [clip-path:polygon(26px_0,100%_0,8px_100%,0_100%)] sm:left-[calc(12.5rem-26px)]"
+            className={`absolute inset-y-0 w-[34px] bg-gradient-to-b from-[#ff4a4f] to-brand transition-[left] duration-300 [clip-path:polygon(26px_0,100%_0,8px_100%,0_100%)] ${
+              stuck ? "left-[calc(9.9rem-26px)] sm:left-[calc(11rem-26px)]" : "left-[calc(11rem-26px)] sm:left-[calc(12.5rem-26px)]"
+            }`}
           />
 
           <button
@@ -142,13 +158,15 @@ export function MobileHeader() {
           >
             <MenuGlyph />
           </button>
-          <Logo className="relative h-11 drop-shadow-[0_6px_12px_rgb(215_25_32/0.45)]" />
+          <Logo className={`relative drop-shadow-[0_6px_12px_rgb(215_25_32/0.45)] transition-[height] duration-300 ${stuck ? "h-10" : "h-11"}`} />
 
-          <div className="relative ml-auto flex items-center gap-1.5">
+          <div className={`relative ml-auto flex items-center ${stuck ? "on-dark sm:gap-1.5" : "gap-1.5"}`}>
             <button
               type="button"
               className={`${roundBtn} ${
-                searchOpen
+                stuck
+                  ? `max-[389px]:size-[38px] text-white hover:bg-white/15 ${searchOpen ? "bg-white/15" : ""}`
+                  : searchOpen
                   ? "bg-ink text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.15)]"
                   : "bg-white text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.04),0_4px_10px_-4px_rgb(20_20_40/0.25)] ring-1 ring-black/5"
               }`}
@@ -159,12 +177,28 @@ export function MobileHeader() {
             >
               {searchOpen ? <X className="size-[18px]" aria-hidden /> : <Search className="size-[18px]" aria-hidden />}
             </button>
-            <Link href="/membership" className={`${glossRed} inline-flex h-10 items-center gap-1 rounded-full px-4 text-[13px] font-extrabold`}>
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />
-              <span className="relative">
-                <T>Join Free</T>
-              </span>
-            </Link>
+            {/* Join Free at the top of the page; the social icons take its place while scrolling */}
+            <div
+              className={`transition-[max-width,opacity] duration-300 ${stuck ? "max-sm:invisible max-sm:max-w-0 max-sm:overflow-hidden max-sm:opacity-0" : "max-w-[220px]"}`}
+            >
+              <Link href="/membership" className={`${glossRed} inline-flex h-10 items-center gap-1 rounded-full px-4 text-[13px] font-extrabold whitespace-nowrap`}>
+                <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />
+                <span className="relative">
+                  <T>Join Free</T>
+                </span>
+              </Link>
+            </div>
+            <div
+              inert={!stuck}
+              className={`transition-[max-width,opacity] duration-300 ${stuck ? "max-w-[220px] opacity-100" : "-ml-1.5 max-w-0 overflow-hidden opacity-0"}`}
+            >
+              <SocialLinks
+                platforms={headerSocial}
+                className="sm:gap-1 max-[369px]:[&>li:nth-child(n+4)]:hidden max-[339px]:[&>li:nth-child(n+3)]:hidden"
+                itemClassName="size-10 rounded-full text-white transition hover:bg-brand max-[389px]:size-[38px] sm:bg-white/[0.12] sm:ring-1 sm:ring-white/20"
+                iconClassName="size-[22px]"
+              />
+            </div>
           </div>
         </div>
 
@@ -195,37 +229,6 @@ export function MobileHeader() {
             </form>
           </div>
         </div>
-
-        {/* ── Section strip ───────────────────────────────────── */}
-        <nav
-          aria-label="Section shortcuts"
-          className="border-t border-ink/[0.06] [mask-image:linear-gradient(90deg,transparent,#000_16px,#000_85%,transparent)]"
-        >
-          <ul
-            ref={stripRef}
-            className="container-site flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {mainNav.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <li key={item.href} className="shrink-0">
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`inline-flex h-8 items-center rounded-full px-3.5 text-[13.5px] font-bold whitespace-nowrap transition-colors ${
-                      active ? glossRed : "text-ink/70 hover:bg-ink/5 hover:text-ink"
-                    }`}
-                  >
-                    {active && <span aria-hidden className="pointer-events-none absolute inset-x-2 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/35 to-transparent" />}
-                    <span className="relative">
-                      <T>{item.label}</T>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
       </header>
 
       {/* ── Drawer overlay ────────────────────────────────────── */}
@@ -350,7 +353,7 @@ export function MobileHeader() {
           >
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />
             <span className="relative">
-              <T>Join the Dot Punjab Club — Free</T>
+              <T>Join the DOT Punjab TV Club — Free</T>
             </span>
             <ArrowUpRight className="relative size-4" aria-hidden />
           </Link>

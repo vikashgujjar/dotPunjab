@@ -87,19 +87,31 @@ export type SocialPlatform =
  * PLACEHOLDERS — the owner has not yet supplied the verified official account
  * URLs (open question Q4). These point to each platform's home page so links
  * work during review; replace with the exact official profile URLs.
- * An account with `url: null` is not shown anywhere.
+ * `handle` is the exact account name or handle (e.g. "@name"), shown on the
+ * homepage reels buttons. While it is null the platform name shows instead:
+ * never guess a handle. Set `url` and `handle` together.
  */
 export const officialAccounts: Record<
   SocialPlatform,
-  { label: string; url: string }
+  { label: string; url: string; handle: string | null }
 > = {
-  instagram: { label: "Instagram", url: "https://www.instagram.com/" },
-  facebook: { label: "Facebook", url: "https://www.facebook.com/" },
-  youtube: { label: "YouTube", url: "https://www.youtube.com/" },
-  x: { label: "X", url: "https://x.com/" },
-  tiktok: { label: "TikTok", url: "https://www.tiktok.com/" },
-  linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/" },
+  instagram: { label: "Instagram", url: "https://www.instagram.com/", handle: null },
+  facebook: { label: "Facebook", url: "https://www.facebook.com/", handle: null },
+  youtube: { label: "YouTube", url: "https://www.youtube.com/", handle: null },
+  x: { label: "X", url: "https://x.com/", handle: null },
+  tiktok: { label: "TikTok", url: "https://www.tiktok.com/", handle: null },
+  linkedin: { label: "LinkedIn", url: "https://www.linkedin.com/", handle: null },
 };
+
+/**
+ * Channel ID of the official YouTube channel ("UC" + 22 characters; on YouTube:
+ * channel page > About > Share > Copy channel ID). Set YOUTUBE_CHANNEL_ID and the
+ * homepage shows the channel's own videos and Shorts, and "Watch all" opens it.
+ */
+export const youtubeChannelId = process.env.YOUTUBE_CHANNEL_ID || null;
+export const youtubeChannelUrl = youtubeChannelId
+  ? `https://www.youtube.com/channel/${youtubeChannelId}`
+  : officialAccounts.youtube.url;
 
 /** Platforms shown in the header (the screenshot shows four). */
 export const headerSocial: SocialPlatform[] = ["instagram", "facebook", "youtube", "x"];

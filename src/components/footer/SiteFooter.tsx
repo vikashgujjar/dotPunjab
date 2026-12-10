@@ -21,7 +21,7 @@ function Mark({ small = false }: { small?: boolean }) {
 /**
  * Footer in the glossy homepage style: a dark board with red / blue glows and
  * a top gloss; the brand sits in a glass card (logo with a white mount,
- * tagline, languages, socials with glossy red hover); four link columns with
+ * slogan, languages, socials with glossy red hover); four link columns with
  * slanted red marks; the outlined wordmark; and a legal bar with a glossy
  * "Back to top" pill. Official contact details are still pending from Dot Punjab TV.
  */
@@ -47,12 +47,11 @@ export function SiteFooter() {
           <Link href="/" aria-label="Dot Punjab TV — home" className="relative inline-block rounded-[6px] shadow-[0_0_0_3px_#fff,0_14px_30px_-12px_rgb(215_25_32/0.7)] transition-transform duration-300 hover:-translate-y-0.5">
             <LogoMark className="block h-16 w-auto" />
           </Link>
-          <p className="relative mt-6 font-display text-[1.65rem] leading-[1.05] font-extrabold tracking-[-0.01em] uppercase">
-            <T>News. Culture.</T>
+          {/* Brand slogan (client correction 07): same as the header, kept in English in every interface language */}
+          <p lang="en" className="relative mt-6 font-display text-[1.75rem] leading-[1.05] font-extrabold tracking-[-0.01em] text-white">
+            Story Behind
             <br />
-            <span className="bg-gradient-to-r from-[#ff6a73] to-brand-bright bg-clip-text text-transparent">
-              <T>Entertainment.</T>
-            </span>
+            Every <span className="text-brand">DOT</span>
           </p>
           <span aria-hidden className="relative my-5 block h-px bg-gradient-to-r from-white/20 to-transparent" />
           <div className="relative text-[14px]">

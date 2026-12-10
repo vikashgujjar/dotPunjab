@@ -101,7 +101,7 @@ export default async function EntertainmentPage() {
 
       {lead && (
         <section aria-labelledby="ent-news" className="reveal container-site py-10 lg:py-14">
-          <SectionHeading title={<span id="ent-news">Entertainment news</span>} />
+          <SectionHeading title={<span id="ent-news" className="scroll-mt-12">Entertainment news</span>} />
           <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
             <HeroArticle article={lead} lcp={false} />
             <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">

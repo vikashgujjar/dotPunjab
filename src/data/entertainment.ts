@@ -1,4 +1,4 @@
-import type { ChartLanguage, Movie, Song } from "@/types/content";
+import type { ChartLanguage, Movie, MusicRelease, Song } from "@/types/content";
 import { photo } from "./photos";
 
 /*
@@ -169,6 +169,26 @@ export const songs: Song[] = [
   song(603, "english", "Ocean Between Us", "Theo Marsh", 701, "An acoustic song about long-distance families.", 212),
   song(604, "english", "Slow Summer", "Ivy Chen", 719, "Laid-back and warm.", 189),
   song(605, "english", "Long Way Back", "Ava Brooks", 158, "A soaring closer from her new album.", 247),
+];
+
+function release(id: number, title: string, artist: string, imageId: number, releasedAt: string): MusicRelease {
+  return {
+    id,
+    title,
+    artist,
+    artwork: photo(imageId, `${title} artwork (placeholder image)`),
+    releasedAt,
+    videoUrl: ytSearch(`${title} ${artist} official music video`),
+  };
+}
+
+/** Punjabi releases, in any order: the homepage sorts them and shows the five newest. */
+export const punjabiReleases: MusicRelease[] = [
+  release(701, "Sohni Saver", "Harnoor Virk", 575, "2026-12-07"),
+  release(702, "Lohri Di Raat", "Gurtaj Sohal", 158, "2026-12-10"),
+  release(703, "Shehar Tere", "Simran Aujla", 342, "2026-12-09"),
+  release(704, "Chann Warga", "Arjan Mahal", 56, "2026-12-08"),
+  release(705, "Mele Wali Shaam", "Jasleen Kang", 686, "2026-12-07"),
 ];
 
 const byIds = <T extends { id: number }>(list: T[], ids: number[]) =>

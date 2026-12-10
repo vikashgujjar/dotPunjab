@@ -2,7 +2,7 @@ import type { AdPage, AdSlotId, Advertisement, CategorySlug } from "@/types/cont
 import { T } from "@/components/i18n/T";
 import { getAd } from "@/services/content";
 
-export type AdVariant = "plain" | "band" | "card";
+export type AdVariant = "plain" | "band" | "card" | "fill";
 
 export async function AdSlot({
   slot,
@@ -111,6 +111,27 @@ export function AdCreative({
         <a {...linkProps} className="group relative block overflow-hidden rounded-md shadow-[0_12px_30px_-20px_rgb(0_0_0/0.55)]">
           <span className="ad-tag kicker absolute top-0 left-0 z-10 bg-brand py-1 pr-4 pl-2.5 !text-[10px] !tracking-[0.16em] text-white"><T>{ad.label}</T></span>
           {picture()}
+        </a>
+      </aside>
+    );
+  }
+
+  /* A3 beside the homepage charts: fills its half of the column from tablet up. A creative
+     of another shape is shown whole over a blurred copy of itself, never cropped. */
+  if (variant === "fill") {
+    return (
+      <aside {...common} className={className}>
+        <a
+          {...linkProps}
+          className="group relative block h-full overflow-hidden rounded-[22px] bg-ink shadow-[0_0_0_4px_#fff,0_0_0_5px_rgb(0_0_0/0.06),0_22px_30px_-20px_rgb(20_20_40/0.6)]"
+        >
+          <span className="kicker absolute top-2.5 left-2.5 z-10 rounded-xs bg-ink px-2 py-1 !text-[10px] !tracking-[0.16em] text-white"><T>{ad.label}</T></span>
+          <span
+            aria-hidden
+            className="absolute -inset-6 hidden bg-cover bg-center blur-lg md:block"
+            style={{ backgroundImage: `url("${ad.desktopImage}")` }}
+          />
+          {picture("md:absolute md:inset-0 md:h-full md:object-contain")}
         </a>
       </aside>
     );

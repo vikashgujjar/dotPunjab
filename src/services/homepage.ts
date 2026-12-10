@@ -5,12 +5,12 @@ import {
   getCharts,
   getFeatured,
   getHomepageSections,
-  getLatest,
+  getLatestPunjabiReleases,
   getLongVideos,
   getShorts,
-  getWeeklyPicks,
   withVariants,
 } from "./content";
+import { getYouTubeUploads } from "./youtube";
 
 /**
  * Everything the homepage shows, loaded once. The live homepage and the
@@ -18,31 +18,54 @@ import {
  * same stories, picks, videos and charts (only the presentation differs).
  */
 export async function getHomepageData() {
-  const [sections, breaking, featured, picks, shorts, longVideos, punjab, india, world, charts, entertainment] =
+  const [sections, breaking, featured, releases, storedShorts, storedVideos, punjab, india, world, charts, entertainment] =
     await Promise.all([
       getHomepageSections(),
       getBreaking(),
       getFeatured(),
-      getWeeklyPicks(),
+      getLatestPunjabiReleases(),
       getShorts(),
-      getLongVideos(4),
+      getLongVideos(),
       getArticlesByCategory("punjab", { limit: 6 }),
       getArticlesByCategory("india", { limit: 6 }),
       getArticlesByCategory("world", { limit: 6 }),
       getCharts(),
-      getArticlesByCategory("entertainment", { limit: 8 }),
+      getArticlesByCategory("entertainment"),
     ]);
 
-  const featuredIds = [featured.hero.id, ...featured.supporting.map((a) => a.id)];
-  const latest = await getLatest(5, featuredIds);
-  const notFeatured = (list: Article[], n = 3) => list.filter((a) => !featuredIds.includes(a.id)).slice(0, n);
+  // With the official YouTube channel connected, its uploads replace the stored YouTube
+  // ones; Instagram and Facebook reels stay. Newest first across all platforms.
+  const [channelVideos, channelShorts] = await Promise.all([getYouTubeUploads("long"), getYouTubeUploads("short")]);
+  const longVideos = channelVideos?.length ? channelVideos : storedVideos;
+  const shorts = channelShorts?.length
+    ? [...channelShorts, ...storedShorts.filter((v) => v.platform !== "youtube")].sort((a, b) =>
+        b.publishedAt.localeCompare(a.publishedAt),
+      )
+    : storedShorts;
+
+  // DOT Punjab Headlines: the two newest stories of each section, dealt in turn
+  // (Punjab, India, World, Entertainment, Punjab…). The editors' lead story
+  // always takes the first place of its own section.
+  const { hero } = featured;
+  const newestTwo = [punjab, india, world, entertainment].map((list) =>
+    (list.some((a) => a.category === hero.category) ? [hero, ...list.filter((a) => a.id !== hero.id)] : list).slice(0, 2),
+  );
+  const headlines = [0, 1].flatMap((i) => newestTwo.flatMap((list) => list[i] ?? []));
+  const headlineIds = headlines.map((a) => a.id);
+  /** Stories already in the headlines are not repeated further down the page. */
+  const notFeatured = (list: Article[], n = 3) => list.filter((a) => !headlineIds.includes(a.id)).slice(0, n);
+
+  // DOT Punjab Entertainment Buzz: stories the editors feature first, the rest newest first.
+  const buzzOrder = [...entertainment.filter((a) => a.isFeatured), ...entertainment.filter((a) => !a.isFeatured)];
+  const tagCount = new Map<string, number>();
+  for (const tag of entertainment.flatMap((a) => a.tags)) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
 
   return {
     sections,
     breaking,
-    featured: { ...featured, hero: withVariants(featured.hero), supporting: featured.supporting.map(withVariants) },
-    latest: latest.map(withVariants),
-    picks,
+    headlines: headlines.map(withVariants),
+    leadId: hero.id,
+    releases,
     shorts,
     longVideos,
     regions: [
@@ -51,10 +74,12 @@ export async function getHomepageData() {
       { slug: "world" as const, title: "World", articles: notFeatured(world).map(withVariants) },
     ],
     charts,
-    /** Entertainment stories not already in the featured block: the live homepage shows these three. */
-    buzz: notFeatured(entertainment.slice(0, 4), 3).map(withVariants),
+    /** Entertainment stories not already in the headlines: the live homepage shows these three. */
+    buzz: notFeatured(buzzOrder, 3).map(withVariants),
+    /** The most used topics of the entertainment stories; each has a tag page. */
+    buzzTopics: [...tagCount].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([tag]) => tag),
     /** The same stories plus the next ones, for layouts with a larger grid. */
-    buzzExtended: notFeatured(entertainment, 5),
+    buzzExtended: notFeatured(buzzOrder, 5),
   };
 }
 
