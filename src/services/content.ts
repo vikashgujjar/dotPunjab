@@ -11,7 +11,7 @@ import type {
 import { articles } from "@/data/articles";
 import { breakingItems } from "@/data/breaking";
 import { advertisements } from "@/data/ads";
-import { charts, movies, songs, weeklyPickIds, WEEK_LABEL, WEEK_START } from "@/data/entertainment";
+import { charts, movies, punjabiReleases, songs, weeklyPickIds, WEEK_LABEL, WEEK_START } from "@/data/entertainment";
 import { longVideos, shorts } from "@/data/videos";
 import { homepageSections } from "@/data/homepage";
 
@@ -109,8 +109,35 @@ export async function getBreaking() {
 }
 
 /**
+ * The banner booked in the admin panel (Advertising > Ad banners). Returns
+ * undefined when the admin API is not configured or cannot be reached.
+ */
+async function getBookedAd(
+  slot: AdSlotId,
+  page: AdPage,
+  category?: CategorySlug,
+): Promise<Advertisement | null | undefined> {
+  const base = process.env.API_URL;
+  if (!base) return undefined;
+  const query = new URLSearchParams({ slot, page, ...(category && { category }) });
+  try {
+    const res = await fetch(`${base}/advertisements?${query}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return ((await res.json()) as { data: Advertisement | null }).data;
+  } catch (error) {
+    console.warn(`Ad ${slot}/${page}: admin API unavailable, using the demo bookings.`, error instanceof Error ? error.message : error);
+    return undefined;
+  }
+}
+
+/**
  * Picks the ad for one slot on one page. Returns null when nothing is
  * booked, so the slot is not rendered (brief §10: hide unbooked slots).
+ * Bookings come from the admin panel; the demo bookings are only a stand-in
+ * while it is unreachable (remove them with the demo data before launch).
  */
 export async function getAd(
   slot: AdSlotId,
@@ -119,6 +146,8 @@ export async function getAd(
 ): Promise<Advertisement | null> {
   "use cache";
   cacheLife("minutes");
+  const booked = await getBookedAd(slot, page, category);
+  if (booked !== undefined) return booked;
   const now = Date.now();
   const eligible = advertisements.filter(
     (ad) =>
@@ -146,6 +175,17 @@ export async function getWeeklyPicks(): Promise<WeeklyPicks> {
 
 export async function getCharts() {
   return { weekLabel: WEEK_LABEL, charts };
+}
+
+/** The five newest Punjabi releases, newest first. Future dates stay hidden until release day. */
+export async function getLatestPunjabiReleases() {
+  "use cache";
+  cacheLife("minutes");
+  const now = Date.now();
+  return punjabiReleases
+    .filter((r) => Date.parse(`${r.releasedAt}T00:00:00+05:30`) <= now)
+    .sort((a, b) => b.releasedAt.localeCompare(a.releasedAt))
+    .slice(0, 5);
 }
 
 export async function getChart(language: ChartLanguage) {

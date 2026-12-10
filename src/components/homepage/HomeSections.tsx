@@ -1,22 +1,23 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { Article, Video } from "@/types/content";
+import type { Article, MusicRelease, Video } from "@/types/content";
 import { SocialGlyph } from "@/components/common/SocialIcon";
 import { AdCreative } from "@/components/advertisements/AdSlot";
 import { getAd } from "@/services/content";
-import { Top5Board } from "@/components/entertainment/Top5Board";
+import { Top5Charts, type Charts } from "@/components/entertainment/Top5Charts";
+import { formatDate } from "@/lib/format";
 import { frame } from "./gloss";
 import { T, ArticleTitle } from "@/components/i18n/T";
 import { ArticleLink } from "@/components/i18n/ArticleLink";
 import { ReelGallery } from "@/components/videos/ReelGallery";
 import { VideoShowcase } from "@/components/videos/VideoShowcase";
-import { officialAccounts } from "@/lib/site";
-import { FeaturedCarousel } from "./FeaturedCarousel";
+import { officialAccounts, youtubeChannelUrl } from "@/lib/site";
+import { HeadlinesCarousel } from "./HeadlinesCarousel";
 
 /* ======================================================================
    "Liquid Glass" homepage sections — Tailwind only.
-   Rhythm: Featured deck (light) → Reels (light) → Videos (light) →
+   Rhythm: Headlines carousel (light) → Reels (light) → Videos (light) →
            Regions (light) → Buzz (dark). A4 ad sits between as before.
    ====================================================================== */
 
@@ -57,6 +58,7 @@ export function BlockHeading({
   linkLabel = "View all",
   children,
   tone = "light",
+  compact = false,
 }: {
   id: string;
   title: React.ReactNode;
@@ -64,13 +66,18 @@ export function BlockHeading({
   linkLabel?: string;
   children?: React.ReactNode;
   tone?: "light" | "dark";
+  /** Long title: smaller on phones, so the link stays on the same line. */
+  compact?: boolean;
 }) {
   const dark = tone === "dark";
   return (
-    <div data-animate="heading" className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mb-8">
+    <div
+      data-animate="heading"
+      className={`mb-6 flex items-center lg:mb-8 ${compact ? "justify-between gap-3 sm:gap-5" : "flex-wrap gap-x-5 gap-y-3"}`}
+    >
       <h2
         id={id}
-        className={`flex items-center gap-3 font-display text-[1.75rem] leading-none font-extrabold tracking-[-0.01em] sm:text-[2.15rem] ${
+        className={`flex items-center font-display leading-none font-extrabold tracking-[-0.01em] sm:gap-3 sm:text-[2.15rem] ${compact ? "gap-2 text-[1.3rem]" : "gap-3 text-[1.75rem]"} ${
           dark ? "text-white" : "text-ink"
         }`}
       >
@@ -84,7 +91,7 @@ export function BlockHeading({
         aria-hidden
         className={`hidden h-px min-w-8 flex-1 sm:block ${dark ? "bg-gradient-to-r from-white/25 to-transparent" : "bg-gradient-to-r from-ink/15 to-transparent"}`}
       />
-      <div className="flex flex-wrap items-center gap-2 sm:ml-0 sm:gap-3">
+      <div className={`flex flex-wrap items-center gap-2 sm:ml-0 sm:gap-3 ${compact ? "shrink-0" : ""}`}>
         {children}
         {href && <RedLink href={href} label={linkLabel} tone={tone} />}
       </div>
@@ -94,9 +101,12 @@ export function BlockHeading({
 
 /** Glass pill link with a glossy red arrow bubble. */
 export function RedLink({ href, label = "View all", tone = "light" }: { href: string; label?: string; tone?: "light" | "dark" }) {
+  const external = href.startsWith("https://");
   return (
     <Link
       href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className={`group/rl inline-flex h-10 shrink-0 items-center gap-2 rounded-full pr-1.5 pl-4 text-[13.5px] font-bold transition ${
         tone === "dark"
           ? "bg-white/10 text-white ring-1 ring-white/15 backdrop-blur-md hover:bg-white/15"
@@ -111,24 +121,17 @@ export function RedLink({ href, label = "View all", tone = "light" }: { href: st
   );
 }
 
-/* ----------------------------- Featured ------------------------------ */
+/* ----------------------- DOT Punjab Headlines ------------------------ */
 
 /**
- * Light "Editorial Deck" band: soft aurora + fine dot texture, the deck
- * carousel (lead + supporting stories), and a slim glass Latest Headlines
- * list with A2. Mobile order: carousel → A2 → latest.
+ * DOT Punjab Headlines (client correction 02): looping vertical news cards for
+ * Punjab, India, World and Entertainment, with the A2 banner on the right. The
+ * banner is booked on its own; with no booking the cards use the full width.
  */
-export function FeaturedSection({
-  hero,
-  supporting,
-  latest,
-}: {
-  hero: Article;
-  supporting: Article[];
-  latest: Article[];
-}) {
+export async function HeadlinesSection({ stories, leadId }: { stories: Article[]; leadId: number }) {
+  const ad = await getAd("A2", "home");
   return (
-    <section aria-label="Featured news" className="relative isolate overflow-hidden bg-gradient-to-b from-white to-[#f5f5f8]">
+    <section aria-labelledby="headlines-title" className="relative isolate overflow-hidden bg-gradient-to-b from-white to-[#f5f5f8]">
       {/* aurora + dot texture */}
       <div
         aria-hidden
@@ -139,52 +142,21 @@ export function FeaturedSection({
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(12_12_16/0.07)_1px,transparent_1px)] [mask-image:radial-gradient(70%_80%_at_50%_40%,#000,transparent)] bg-[size:22px_22px]"
       />
 
-      <div className="container-site pt-10 pb-10 lg:pt-14 lg:pb-12">
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-10">
-          <div className="min-w-0 self-center">
-            <FeaturedCarousel slides={[hero, ...supporting]} />
-          </div>
-
-          <aside className="flex min-w-0 flex-col gap-5 md:grid md:grid-cols-2 md:items-start xl:flex" aria-label="Latest headlines and advertisement">
-            {/* ── Latest: slim glass list ────────────────────────── */}
-            <section
-              aria-labelledby="latest-headlines"
-              className="order-2 rounded-[26px] bg-white/80 p-4 text-ink shadow-[inset_0_1px_0_#fff,0_24px_50px_-28px_rgb(20_20_40/0.35)] ring-1 ring-black/[0.06] backdrop-blur-xl md:order-1"
-            >
-              <div className="flex items-center justify-between gap-3 pb-2">
-                <h2 id="latest-headlines" className="flex items-center gap-2.5 font-display text-[1.3rem] leading-none whitespace-nowrap font-extrabold tracking-[-0.01em]">
-                  <span className="relative flex size-2.5" aria-hidden>
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60" />
-                    <span className="relative inline-flex size-2.5 rounded-full bg-brand" />
-                  </span>
-                  <T>Latest Headlines</T>
-                </h2>
-                <RedLink href="/breaking-news" />
-              </div>
-              <ol data-animate="stagger-x" className="divide-y divide-ink/[0.07]">
-                {latest.slice(0, 5).map((a, i) => (
-                  <li key={a.id}>
-                    <ArticleLink article={a} className="group flex items-start gap-3 rounded-xl px-1.5 py-2.5 transition-colors hover:bg-white">
-                      <span
-                        aria-hidden
-                        className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg font-display text-[11px] font-extrabold transition-colors ${
-                          i === 0 ? glossRed : "bg-ink/5 text-ink/45 group-hover:bg-brand group-hover:text-white"
-                        }`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="line-clamp-2 text-[0.94rem] leading-snug font-bold tracking-[-0.01em] text-ink">
-                        <span className={sweep}>
-                          <ArticleTitle article={a} />
-                        </span>
-                      </span>
-                    </ArticleLink>
-                  </li>
-                ))}
-              </ol>
-            </section>
-            {/* <AdSlot slot="A2" page="home" variant="card" className="order-1 mx-auto w-full max-w-[420px] md:order-2 md:max-w-none" /> */}
-          </aside>
+      <div className="container-site py-10 lg:py-12">
+        <BlockHeading id="headlines-title" title="DOT Punjab Headlines" href="/breaking-news" compact />
+        <div
+          className={
+            ad
+              ? "grid gap-9 md:grid-cols-[minmax(0,1fr)_250px] md:gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-9"
+              : "mx-auto max-w-[920px]"
+          }
+        >
+          <HeadlinesCarousel stories={stories} leadId={leadId} />
+          {ad && (
+            <div className="min-w-0 pt-1">
+              <AdCreative ad={ad} variant="card" className={`overflow-hidden ${frame}`} />
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -194,15 +166,20 @@ export function FeaturedSection({
 /* -------------------------- Reels & Shorts --------------------------- */
 
 const platformLinks = [
-  { platform: "instagram" as const, label: "Instagram", color: "text-instagram" },
-  { platform: "facebook" as const, label: "Facebook", color: "text-facebook" },
-  { platform: "youtube" as const, label: "YouTube", color: "text-youtube" },
+  { platform: "instagram" as const, color: "text-instagram" },
+  { platform: "facebook" as const, color: "text-facebook" },
+  { platform: "youtube" as const, color: "text-youtube" },
 ];
 
+/**
+ * DOT Punjab TV Latest Reels and Shorts (client correction 04): vertical video
+ * cards, newest first across all platforms. The buttons carry the exact official
+ * account names from `officialAccounts` (lib/site.ts).
+ */
 export function ReelsSection({ videos }: { videos: Video[] }) {
   return (
     <section aria-labelledby="reels-title" className="relative isolate overflow-hidden bg-gradient-to-b from-[#f5f5f8] to-white">
-      {/* aurora + dot texture, as in Featured */}
+      {/* aurora + dot texture, as in DOT Punjab Headlines */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(35%_50%_at_85%_10%,rgb(215_25_32/0.08),transparent_70%),radial-gradient(30%_50%_at_5%_90%,rgb(255_170_60/0.09),transparent_70%)]"
@@ -212,21 +189,25 @@ export function ReelsSection({ videos }: { videos: Video[] }) {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(12_12_16/0.06)_1px,transparent_1px)] [mask-image:radial-gradient(60%_70%_at_50%_60%,#000,transparent)] bg-[size:22px_22px]"
       />
       <div className="container-site py-12 lg:py-16">
-      <BlockHeading id="reels-title" title="Latest Reels & Shorts" href="/reels">
-        <ul className="hidden items-center gap-2 md:flex" aria-label="Our official accounts">
-          {platformLinks.map((p) => (
+      <BlockHeading id="reels-title" title="DOT Punjab TV Latest Reels and Shorts" href="/reels">
+        <ul className="flex flex-wrap items-center gap-2" aria-label="Our official accounts">
+          {platformLinks.map((p) => {
+            const { label, url, handle } = officialAccounts[p.platform];
+            return (
             <li key={p.platform}>
               <a
-                href={officialAccounts[p.platform].url}
+                href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.03),0_4px_12px_-6px_rgb(20_20_40/0.3)] ring-1 ring-black/[0.07] transition hover:-translate-y-0.5 hover:ring-ink/25"
+                aria-label={`${handle ? `${handle} on ${label}` : label} (opens in a new tab)`}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-3 text-[13px] font-semibold text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.03),0_4px_12px_-6px_rgb(20_20_40/0.3)] ring-1 ring-black/[0.07] transition hover:-translate-y-0.5 hover:ring-ink/25"
               >
                 <SocialGlyph platform={p.platform} className={`size-[18px] ${p.color}`} />
-                <T>{`Watch on ${p.label}`}</T>
+                {handle ?? label}
               </a>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </BlockHeading>
       <ReelGallery videos={videos} appearance="gloss" />
@@ -237,8 +218,8 @@ export function ReelsSection({ videos }: { videos: Video[] }) {
 
 /* -------------------------- Latest videos ---------------------------- */
 
-/** Latest videos as a "channel switcher" showcase (see VideoShowcase), on a soft light stage. */
-export function LatestVideosSection({ videos }: { videos: Video[] }) {
+/** DOT Punjab Latest Videos (client correction 05): player, playlist and YouTube Shorts (see VideoShowcase). */
+export function LatestVideosSection({ videos, shorts }: { videos: Video[]; shorts: Video[] }) {
   if (!videos.length) return null;
   return (
     <section aria-labelledby="latest-videos" className="relative isolate overflow-hidden bg-gradient-to-b from-[#f3f3f6] to-white py-12 lg:py-16">
@@ -247,8 +228,8 @@ export function LatestVideosSection({ videos }: { videos: Video[] }) {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(35%_45%_at_100%_0%,rgb(215_25_32/0.07),transparent_70%),radial-gradient(35%_45%_at_0%_100%,rgb(70_90_255/0.06),transparent_70%)]"
       />
       <div className="container-site">
-        <BlockHeading id="latest-videos" title="Latest Videos" href="/watch" linkLabel="Watch all" />
-        <VideoShowcase videos={videos} />
+        <BlockHeading id="latest-videos" title="DOT Punjab Latest Videos" href={youtubeChannelUrl} linkLabel="Watch all" compact />
+        <VideoShowcase videos={videos} shorts={shorts} />
       </div>
     </section>
   );
@@ -371,17 +352,38 @@ export function RegionalColumns({
 /* ------------------------- Entertainment buzz ------------------------ */
 
 /**
+ * DOT Punjab Entertainment Buzz (client correction 09). Stories the editors
+ * feature come first, the rest newest first. The topic links lead to the tag
+ * pages and "View all" to the story list of the Entertainment section.
  * Dark glossy band with a bento grid: one large feature and two wide tiles.
  * On hover a red wash rises from the bottom and a glass arrow button appears.
  */
-export function BuzzSection({ articles }: { articles: Article[] }) {
+export function BuzzSection({ articles, topics }: { articles: Article[]; topics: string[] }) {
   if (articles.length === 0) return null;
   const [feature, ...rest] = articles.slice(0, 3);
   return (
     <section aria-labelledby="buzz-title" className={darkBand}>
       <DarkGlow />
       <div className="container-site py-12 lg:py-16">
-        <BlockHeading id="buzz-title" title="Entertainment Buzz" href="/entertainment" tone="dark" />
+        <BlockHeading id="buzz-title" title="DOT Punjab Entertainment Buzz" href="/entertainment#ent-news" tone="dark" compact />
+        {topics.length > 0 && (
+          <nav aria-label="Entertainment topics" className="mb-6">
+            {/* phones: one line that scrolls sideways */}
+            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+              {topics.map((t) => (
+                <li key={t} className="shrink-0">
+                  <Link
+                    href={`/tag/${encodeURIComponent(t.toLowerCase())}`}
+                    className="inline-flex h-9 items-center gap-1 rounded-full bg-white/[0.08] px-3.5 text-[13px] font-bold text-white/90 ring-1 ring-white/15 transition hover:bg-brand hover:text-white hover:ring-brand"
+                  >
+                    <span aria-hidden className="text-brand-bright">#</span>
+                    <T>{t}</T>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <ul data-animate="stagger" className="grid gap-5 lg:h-[540px] lg:grid-cols-12 lg:grid-rows-2">
           <li className="lg:col-span-7 lg:row-span-2">
             <BuzzTile article={feature} big sizes="(min-width: 1024px) 720px, 100vw" />
@@ -403,7 +405,7 @@ function BuzzTile({ article, sizes, big = false }: { article: Article; sizes: st
       <ArticleLink
         article={article}
         className={`relative block h-full overflow-hidden rounded-[26px] bg-black shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] ring-1 ring-white/10 ${
-          big ? "aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto" : "aspect-[16/10] lg:aspect-auto"
+          big ? "aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto" : "aspect-[16/10] max-[379px]:aspect-square lg:aspect-auto"
         }`}
       >
         <Image src={article.image.src} alt={article.image.alt} fill sizes={sizes} className={`object-cover ${zoom}`} />
@@ -420,6 +422,11 @@ function BuzzTile({ article, sizes, big = false }: { article: Article; sizes: st
           <ArrowUpRight className="size-5" />
         </span>
         <span className={`absolute inset-x-0 bottom-0 ${big ? "p-6 sm:p-8" : "p-5"}`}>
+          {article.subcategory && (
+            <span className={`mb-3 inline-flex h-7 items-center rounded-full px-3 text-[11px] font-extrabold tracking-[0.1em] uppercase ${glossRed}`}>
+              <T>{article.subcategory}</T>
+            </span>
+          )}
           <span
             className={`block max-w-[26ch] font-display leading-[1.08] font-extrabold text-white drop-shadow ${
               big ? "text-[1.8rem] sm:text-[2.4rem]" : "text-[1.35rem] sm:text-[1.5rem]"
@@ -428,6 +435,9 @@ function BuzzTile({ article, sizes, big = false }: { article: Article; sizes: st
             <span className={sweep}>
               <ArticleTitle article={article} />
             </span>
+          </span>
+          <span className="mt-2 block text-[13px] font-semibold text-white/85">
+            {article.author.name} · <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
           </span>
           <span className="mt-3.5 inline-flex h-8 items-center gap-2 rounded-full bg-white/10 pr-3.5 pl-1.5 text-[12.5px] font-bold text-white ring-1 ring-white/20 backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-brand">
             <span className={`grid size-5 place-items-center rounded-full ${glossRed}`} aria-hidden>
@@ -460,10 +470,8 @@ export async function BetweenSectionsAd() {
 
 /* ------------------------ Entertainment Top 5 ------------------------ */
 
-type Top5Charts = React.ComponentProps<typeof Top5Board>["charts"];
-
-/** Entertainment Top 5 on a light band with a warm glow; the editorial note sits beneath. */
-export function Top5Section({ charts, weekLabel }: { charts: Top5Charts; weekLabel: string }) {
+/** Entertainment Top 5 (client correction 10) on a light band with a warm glow; the editorial note sits beneath. */
+export function Top5Section({ charts, releases, weekLabel }: { charts: Charts; releases: MusicRelease[]; weekLabel: string }) {
   return (
     <section aria-labelledby="top5-title" className="relative isolate overflow-hidden bg-gradient-to-b from-[#f5f5f8] to-white">
       <div
@@ -471,8 +479,8 @@ export function Top5Section({ charts, weekLabel }: { charts: Top5Charts; weekLab
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(35%_45%_at_50%_0%,rgb(255_190_110/0.12),transparent_70%),radial-gradient(30%_50%_at_100%_100%,rgb(215_25_32/0.07),transparent_70%)]"
       />
       <div className="container-site py-12 lg:py-16">
-        <BlockHeading id="top5-title" title="Entertainment Top 5" href="/entertainment" />
-        <Top5Board charts={charts} />
+        <BlockHeading id="top5-title" title="Entertainment Top 5" href="/entertainment#top-5" compact />
+        <Top5Charts charts={charts} releases={releases} />
         <p className="mt-6 flex items-start gap-2 text-xs text-muted">
           <span aria-hidden className="mt-1 h-[3px] w-5 shrink-0 -skew-x-[14deg] rounded-sm bg-gradient-to-r from-[#ff4a4f] to-brand" />
           <span>

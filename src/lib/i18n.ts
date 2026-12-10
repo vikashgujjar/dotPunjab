@@ -50,8 +50,6 @@ export const dict: Record<string, Entry> = {
   Columns: { pa: "ਕਾਲਮ", hi: "कॉलम" },
 
   // Header and common actions
-  "News. Culture.": { pa: "ਖ਼ਬਰਾਂ। ਸੱਭਿਆਚਾਰ।", hi: "ख़बरें। संस्कृति।" },
-  "Entertainment.": { pa: "ਮਨੋਰੰਜਨ।", hi: "मनोरंजन।" },
   "Search stories, videos…": { pa: "ਖ਼ਬਰਾਂ, ਵੀਡੀਓ ਖੋਜੋ…", hi: "ख़बरें, वीडियो खोजें…" },
   Search: { pa: "ਖੋਜੋ", hi: "खोजें" },
   "Search stories and videos": { pa: "ਖ਼ਬਰਾਂ ਤੇ ਵੀਡੀਓ ਖੋਜੋ", hi: "ख़बरें और वीडियो खोजें" },
@@ -65,7 +63,7 @@ export const dict: Record<string, Entry> = {
   "English charts": { pa: "ਅੰਗਰੇਜ਼ੀ ਚਾਰਟ", hi: "अंग्रेज़ी चार्ट" },
   "Join Free": { pa: "ਮੁਫ਼ਤ ਜੁੜੋ", hi: "मुफ़्त जुड़ें" },
   "Sign in": { pa: "ਸਾਈਨ ਇਨ", hi: "साइन इन" },
-  "Join the Dot Punjab Club — Free": { pa: "ਡੌਟ ਪੰਜਾਬ ਕਲੱਬ ਨਾਲ ਮੁਫ਼ਤ ਜੁੜੋ", hi: "डॉट पंजाब क्लब से मुफ़्त जुड़ें" },
+  "Join the DOT Punjab TV Club — Free": { pa: "ਡੌਟ ਪੰਜਾਬ ਟੀਵੀ ਕਲੱਬ ਨਾਲ ਮੁਫ਼ਤ ਜੁੜੋ", hi: "डॉट पंजाब टीवी क्लब से मुफ़्त जुड़ें" },
   "View all": { pa: "ਸਭ ਵੇਖੋ", hi: "सभी देखें" },
   "Watch all": { pa: "ਸਭ ਵੇਖੋ", hi: "सभी देखें" },
   "Read more": { pa: "ਹੋਰ ਪੜ੍ਹੋ", hi: "और पढ़ें" },
@@ -74,9 +72,22 @@ export const dict: Record<string, Entry> = {
   "Browse by language": { pa: "ਭਾਸ਼ਾ ਚੁਣੋ", hi: "भाषा चुनें" },
 
   // Homepage sections
+  "DOT Punjab Headlines": { pa: "ਡੌਟ ਪੰਜਾਬ ਸੁਰਖ਼ੀਆਂ", hi: "डॉट पंजाब सुर्ख़ियाँ" },
+  "Top Story": { pa: "ਮੁੱਖ ਖ਼ਬਰ", hi: "मुख्य ख़बर" },
+  "Read story": { pa: "ਖ਼ਬਰ ਪੜ੍ਹੋ", hi: "ख़बर पढ़ें" },
   "Latest Headlines": { pa: "ਤਾਜ਼ਾ ਸੁਰਖ਼ੀਆਂ", hi: "ताज़ा सुर्ख़ियाँ" },
   "Dot Punjab Weekly Picks": { pa: "ਡੌਟ ਪੰਜਾਬ ਹਫ਼ਤਾਵਾਰੀ ਚੋਣ", hi: "डॉट पंजाब साप्ताहिक पसंद" },
   "Top Movies This Week": { pa: "ਇਸ ਹਫ਼ਤੇ ਦੀਆਂ ਟੌਪ ਫ਼ਿਲਮਾਂ", hi: "इस हफ़्ते की टॉप फ़िल्में" },
+  "DOT Punjab’s Top Movies This Week": { pa: "ਡੌਟ ਪੰਜਾਬ ਦੀਆਂ ਇਸ ਹਫ਼ਤੇ ਦੀਆਂ ਟੌਪ ਫ਼ਿਲਮਾਂ", hi: "डॉट पंजाब की इस हफ़्ते की टॉप फ़िल्में" },
+  "Punjabi Cinema": { pa: "ਪੰਜਾਬੀ ਸਿਨੇਮਾ", hi: "पंजाबी सिनेमा" },
+  "Hindi Cinema": { pa: "ਹਿੰਦੀ ਸਿਨੇਮਾ", hi: "हिंदी सिनेमा" },
+  "English Cinema": { pa: "ਅੰਗਰੇਜ਼ੀ ਸਿਨੇਮਾ", hi: "अंग्रेज़ी सिनेमा" },
+  "Punjabi Music": { pa: "ਪੰਜਾਬੀ ਸੰਗੀਤ", hi: "पंजाबी संगीत" },
+  "Hindi Music": { pa: "ਹਿੰਦੀ ਸੰਗੀਤ", hi: "हिंदी संगीत" },
+  "English Music": { pa: "ਅੰਗਰੇਜ਼ੀ ਸੰਗੀਤ", hi: "अंग्रेज़ी संगीत" },
+  "Latest Punjabi Music Releases This Week": { pa: "ਇਸ ਹਫ਼ਤੇ ਦੇ ਨਵੇਂ ਪੰਜਾਬੀ ਗੀਤ", hi: "इस हफ़्ते के नए पंजाबी गीत" },
+  "Watch music video": { pa: "ਸੰਗੀਤ ਵੀਡੀਓ ਵੇਖੋ", hi: "म्यूज़िक वीडियो देखें" },
+  "No.": { pa: "ਨੰ.", hi: "नं." },
   "Punjabi Pick": { pa: "ਪੰਜਾਬੀ ਚੋਣ", hi: "पंजाबी पसंद" },
   "View Punjabi Top 5": { pa: "ਪੰਜਾਬੀ ਟੌਪ 5 ਵੇਖੋ", hi: "पंजाबी टॉप 5 देखें" },
   "Now Showing": { pa: "ਹੁਣ ਚੱਲ ਰਹੀਆਂ", hi: "अभी दिखाई जा रही" },
@@ -88,10 +99,14 @@ export const dict: Record<string, Entry> = {
   Advertisement: { pa: "ਇਸ਼ਤਿਹਾਰ", hi: "विज्ञापन" },
   Sponsored: { pa: "ਸਪਾਂਸਰਡ", hi: "प्रायोजित" },
   "Movie of the Week": { pa: "ਹਫ਼ਤੇ ਦੀ ਫ਼ਿਲਮ", hi: "हफ़्ते की फ़िल्म" },
+  "DOT Punjab TV Latest Reels and Shorts": { pa: "ਡੌਟ ਪੰਜਾਬ ਟੀਵੀ ਦੀਆਂ ਤਾਜ਼ਾ ਰੀਲਾਂ ਤੇ ਸ਼ਾਰਟਸ", hi: "डॉट पंजाब टीवी की ताज़ा रील्स और शॉर्ट्स" },
   "Latest Reels & Shorts": { pa: "ਤਾਜ਼ਾ ਰੀਲਾਂ ਤੇ ਸ਼ਾਰਟਸ", hi: "ताज़ा रील्स और शॉर्ट्स" },
   "Watch on Instagram": { pa: "Instagram ’ਤੇ ਵੇਖੋ", hi: "Instagram पर देखें" },
   "Watch on Facebook": { pa: "Facebook ’ਤੇ ਵੇਖੋ", hi: "Facebook पर देखें" },
   "Watch on YouTube": { pa: "YouTube ’ਤੇ ਵੇਖੋ", hi: "YouTube पर देखें" },
+  "DOT Punjab Latest Videos": { pa: "ਡੌਟ ਪੰਜਾਬ ਤਾਜ਼ਾ ਵੀਡੀਓ", hi: "डॉट पंजाब ताज़ा वीडियो" },
+  "YouTube Shorts": { pa: "YouTube ਸ਼ਾਰਟਸ", hi: "YouTube शॉर्ट्स" },
+  Newest: { pa: "ਸਭ ਤੋਂ ਨਵੀਂ", hi: "सबसे नया" },
   "Latest Videos": { pa: "ਤਾਜ਼ਾ ਵੀਡੀਓ", hi: "ताज़ा वीडियो" },
   "More from Punjab": { pa: "ਪੰਜਾਬ ਤੋਂ ਹੋਰ", hi: "पंजाब से और" },
   "More from India": { pa: "ਭਾਰਤ ਤੋਂ ਹੋਰ", hi: "भारत से और" },
@@ -107,14 +122,20 @@ export const dict: Record<string, Entry> = {
     pa: "ਦਰਜਾਬੰਦੀ ਡੌਟ ਪੰਜਾਬ ਦੇ ਸੰਪਾਦਕ ਚੁਣਦੇ ਹਨ ਅਤੇ ਇਹ ਕਦੇ ਵੇਚੀ ਨਹੀਂ ਜਾਂਦੀ। ਦਰਸ਼ਕਾਂ ਦੀ ਪਸੰਦ ਵੱਖਰੀ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ।",
     hi: "रैंकिंग डॉट पंजाब के संपादक चुनते हैं और यह कभी बेची नहीं जाती। दर्शकों की पसंद अलग से दिखाई जाती है।",
   },
-  "Entertainment Buzz": { pa: "ਮਨੋਰੰਜਨ ਚਰਚਾ", hi: "मनोरंजन चर्चा" },
+  "Latest 5 Punjabi Song Releases": { pa: "5 ਨਵੇਂ ਪੰਜਾਬੀ ਗੀਤ", hi: "5 नए पंजाबी गाने" },
+  "New releases": { pa: "ਨਵੇਂ ਗੀਤ", hi: "नए गाने" },
+  "Watch trailer": { pa: "ਟ੍ਰੇਲਰ ਵੇਖੋ", hi: "ट्रेलर देखें" },
+  Review: { pa: "ਸਮੀਖਿਆ", hi: "समीक्षा" },
+  Listen: { pa: "ਸੁਣੋ", hi: "सुनें" },
+  "Song details": { pa: "ਗੀਤ ਬਾਰੇ", hi: "गाने के बारे में" },
+  "DOT Punjab Entertainment Buzz": { pa: "ਡੌਟ ਪੰਜਾਬ ਮਨੋਰੰਜਨ ਚਰਚਾ", hi: "डॉट पंजाब मनोरंजन चर्चा" },
 
   // Club
   "Free membership": { pa: "ਮੁਫ਼ਤ ਮੈਂਬਰਸ਼ਿਪ", hi: "मुफ़्त सदस्यता" },
-  "Join the Dot Punjab Club": { pa: "ਡੌਟ ਪੰਜਾਬ ਕਲੱਬ ਨਾਲ ਜੁੜੋ", hi: "डॉट पंजाब क्लब से जुड़ें" },
-  "Save stories. Build your watchlist. Get the weekly digest. Always free.": {
-    pa: "ਖ਼ਬਰਾਂ ਸੰਭਾਲੋ। ਆਪਣੀ ਵਾਚਲਿਸਟ ਬਣਾਓ। ਹਫ਼ਤਾਵਾਰੀ ਡਾਇਜੈਸਟ ਪਾਓ। ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ।",
-    hi: "ख़बरें सहेजें। अपनी वॉचलिस्ट बनाएँ। साप्ताहिक डाइजेस्ट पाएँ। हमेशा मुफ़्त।",
+  "Join the DOT Punjab TV Club": { pa: "ਡੌਟ ਪੰਜਾਬ ਟੀਵੀ ਕਲੱਬ ਨਾਲ ਜੁੜੋ", hi: "डॉट पंजाब टीवी क्लब से जुड़ें" },
+  "Stay connected with DOT Punjab TV. Save your favourite stories, build your movie watchlist and receive weekly news, entertainment and movie updates directly in your inbox. Always free.": {
+    pa: "ਡੌਟ ਪੰਜਾਬ ਟੀਵੀ ਨਾਲ ਜੁੜੇ ਰਹੋ। ਆਪਣੀਆਂ ਮਨਪਸੰਦ ਖ਼ਬਰਾਂ ਸੰਭਾਲੋ, ਆਪਣੀ ਫ਼ਿਲਮ ਵਾਚਲਿਸਟ ਬਣਾਓ ਅਤੇ ਹਰ ਹਫ਼ਤੇ ਖ਼ਬਰਾਂ, ਮਨੋਰੰਜਨ ਤੇ ਫ਼ਿਲਮਾਂ ਦੀ ਜਾਣਕਾਰੀ ਸਿੱਧੀ ਆਪਣੇ ਇਨਬਾਕਸ ਵਿੱਚ ਪਾਓ। ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ।",
+    hi: "डॉट पंजाब टीवी से जुड़े रहें। अपनी पसंदीदा ख़बरें सहेजें, अपनी फ़िल्म वॉचलिस्ट बनाएँ और हर हफ़्ते ख़बरें, मनोरंजन और फ़िल्मों की जानकारी सीधे अपने इनबॉक्स में पाएँ। हमेशा मुफ़्त।",
   },
   "Saved stories": { pa: "ਸੰਭਾਲੀਆਂ ਖ਼ਬਰਾਂ", hi: "सहेजी गई ख़बरें" },
   "Keep news and videos to read or watch later, on any device.": {
@@ -127,9 +148,9 @@ export const dict: Record<string, Entry> = {
     hi: "हमारी साप्ताहिक फ़िल्म पसंद से अपनी सूची बनाएँ।",
   },
   "Weekly digest": { pa: "ਹਫ਼ਤਾਵਾਰੀ ਡਾਇਜੈਸਟ", hi: "साप्ताहिक डाइजेस्ट" },
-  "An optional email with the week’s best stories. Only if you ask for it.": {
-    pa: "ਹਫ਼ਤੇ ਦੀਆਂ ਵਧੀਆ ਖ਼ਬਰਾਂ ਵਾਲੀ ਵਿਕਲਪਿਕ ਈਮੇਲ — ਸਿਰਫ਼ ਤੁਹਾਡੇ ਕਹਿਣ ’ਤੇ।",
-    hi: "हफ़्ते की बेहतरीन ख़बरों वाला वैकल्पिक ईमेल — सिर्फ़ आपके कहने पर।",
+  "Major news, entertainment, videos and reels, what’s coming up, and Punjabi, Hindi and English movie picks. Only if you opt in; unsubscribe any time.": {
+    pa: "ਵੱਡੀਆਂ ਖ਼ਬਰਾਂ, ਮਨੋਰੰਜਨ, ਵੀਡੀਓ ਤੇ ਰੀਲਾਂ, ਆਉਣ ਵਾਲੀ ਕਵਰੇਜ, ਅਤੇ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਤੇ ਅੰਗਰੇਜ਼ੀ ਫ਼ਿਲਮਾਂ ਦੀ ਚੋਣ। ਸਿਰਫ਼ ਤੁਹਾਡੀ ਸਹਿਮਤੀ ਨਾਲ; ਜਦੋਂ ਚਾਹੋ ਬੰਦ ਕਰੋ।",
+    hi: "बड़ी ख़बरें, मनोरंजन, वीडियो और रील्स, आने वाली कवरेज, और पंजाबी, हिंदी व अंग्रेज़ी फ़िल्मों की पसंद। सिर्फ़ आपकी सहमति से; जब चाहें बंद करें।",
   },
 
   // Footer

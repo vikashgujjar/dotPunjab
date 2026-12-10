@@ -7,14 +7,14 @@ import { glossRed } from "@/components/homepage/gloss";
 export const clubBenefits = [
   { icon: Bookmark, title: "Saved stories", text: "Keep news and videos to read or watch later, on any device." },
   { icon: Clapperboard, title: "Personal watchlist", text: "Build your own list from our weekly movie picks." },
-  { icon: Mail, title: "Weekly digest", text: "An optional email with the week’s best stories. Only if you ask for it." },
+  { icon: Mail, title: "Weekly digest", text: "Major news, entertainment, videos and reels, what’s coming up, and Punjabi, Hindi and English movie picks. Only if you opt in; unsubscribe any time." },
 ];
 
 /** Fan angles for the three benefit cards (they straighten on hover). */
 const tilt = ["lg:-rotate-[1.5deg]", "lg:ml-12 lg:rotate-[1deg]", "lg:ml-4 lg:-rotate-[0.75deg]"];
 
 /**
- * Dot Punjab Club, in the glossy homepage style: a dark board (slanted red
+ * DOT Punjab TV Club (client correction 06), in the glossy homepage style: a dark board (slanted red
  * stripe, red glow, top gloss) with the pitch and a glossy Join Free pill on
  * the left, and the three approved free benefits (brief §06) as white cards
  * fanned like the movie posters on the right. Free only: nothing else is promised.
@@ -49,15 +49,15 @@ export function ClubBanner() {
                 <T
                   en={
                     <>
-                      Join the <span className="bg-gradient-to-r from-[#ff6a73] to-brand-bright bg-clip-text text-transparent">Dot Punjab</span> Club
+                      Join the <span className="bg-gradient-to-r from-[#ff6a73] to-brand-bright bg-clip-text text-transparent">DOT Punjab TV</span> Club
                     </>
                   }
                 >
-                  Join the Dot Punjab Club
+                  Join the DOT Punjab TV Club
                 </T>
               </h2>
               <p className="mt-4 max-w-md text-[16px] leading-relaxed text-white/80 sm:text-[17px]">
-                <T>Save stories. Build your watchlist. Get the weekly digest. Always free.</T>
+                <T>Stay connected with DOT Punjab TV. Save your favourite stories, build your movie watchlist and receive weekly news, entertainment and movie updates directly in your inbox. Always free.</T>
               </p>
               <Link href="/membership" className={`group mt-7 inline-flex h-12 items-center gap-2.5 rounded-full pr-1.5 pl-6 text-[16px] font-extrabold ${glossRed}`}>
                 <T>Join Free</T>

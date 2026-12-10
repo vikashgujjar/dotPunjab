@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Search } from "lucide-react";
-import { LogoMark } from "@/components/common/Logo";
-import { categories, mainNav } from "@/lib/site";
+import { Logo } from "@/components/common/Logo";
+import { SocialLinks } from "@/components/common/SocialIcon";
+import { categories, headerSocial, mainNav } from "@/lib/site";
 import { glossRed } from "@/components/homepage/gloss";
+import { PunjabMap } from "./PunjabMap";
 import { T } from "@/components/i18n/T";
 
 export function isActive(pathname: string, href: string) {
@@ -41,9 +43,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
  *    whichever item you hover, and settles back on the current page.
  *  - Dropdowns are full-width frosted mega-panels: a blush title tile with the
  *    section name + View all, and the topics as numbered tiles.
- *  - When stuck: the items gather in the centre, the logo (white mount)
- *    slides in on the left, and Search + a glossy Join Free slide in on the right.
+ *  - When stuck (client correction 08, the final sticky-header spec): the bar
+ *    turns black and slims from 64 to 56px. The logo drops in on the far left
+ *    of the screen, the items gather in the centre, and the social icons sit
+ *    on the far right with Search and (from 1360px) Join Free beside them.
+ *    The 8px it loses is kept as margin, so the page never jumps.
  */
+const stickyIcon =
+  "size-10 rounded-full bg-white/[0.12] text-white ring-1 ring-white/20 transition hover:-translate-y-px hover:bg-brand hover:ring-brand";
+
 export function MainNav() {
   const pathname = usePathname();
   const [stuck, setStuck] = useState(false);
@@ -56,7 +64,7 @@ export function MainNav() {
   const activeIdx = mainNav.findIndex((i) => isActive(pathname, i.href));
   const target = hover ?? (activeIdx >= 0 ? activeIdx : null);
 
-  // Compact logo + Join Free when the masthead scrolls away.
+  // Compact black bar when the masthead scrolls away.
   useEffect(() => {
     const sentinel = document.getElementById("masthead-end");
     if (!sentinel) return;
@@ -82,6 +90,8 @@ export function MainNav() {
     // Re-measure when the capsule resizes (stuck slots, language switch, fonts).
     const ro = new ResizeObserver(placePill);
     ro.observe(nav);
+    const list = nav.querySelector("ul");
+    if (list) ro.observe(list);
     nav.addEventListener("transitionend", placePill);
     return () => {
       ro.disconnect();
@@ -93,19 +103,42 @@ export function MainNav() {
     <div
       data-site-chrome
       data-stuck={stuck}
-      className={`sticky top-0 z-40 hidden transition-shadow duration-300 lg:block ${
-        stuck ? "shadow-[0_1px_0_rgb(0_0_0/0.04),0_10px_24px_-16px_rgb(20_20_40/0.28)]" : ""
+      className={`sticky top-0 z-40 hidden transition-[margin,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:block ${
+        stuck ? "mb-2 shadow-[0_14px_30px_-16px_rgb(0_0_0/0.7)]" : ""
       }`}
     >
-      {/* ── Full-width frosted bar ──────────────────────────────── */}
-      <div
-        aria-hidden
-        className={`absolute inset-0 transition-colors duration-300 ${
-          stuck
-            ? "border-b border-ink/[0.07] bg-white/90 backdrop-blur-xl backdrop-saturate-150"
-            : "border-y border-ink/[0.06] bg-white"
-        }`}
-      />
+      {/* ── Full-width bar: white at rest, black while scrolling ── */}
+      <div aria-hidden className="absolute inset-0 border-y border-ink/[0.06] bg-white" />
+      <div aria-hidden className={`absolute inset-0 bg-ink transition-opacity duration-300 ${stuck ? "opacity-100" : "opacity-0"}`}>
+        <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/10 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-brand via-brand-bright to-brand" />
+      </div>
+
+      {/* ── Logo, far left (only when stuck): drops in from the masthead ── */}
+      <div inert={!stuck} className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+        <div className={`container-site relative h-full transition-[max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${stuck ? "max-w-[2400px]" : ""}`}>
+          <div
+            className={`on-dark relative h-full w-[112px] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              stuck ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+            }`}
+          >
+            <div
+              aria-hidden
+              className="absolute inset-y-0 right-0 -left-[100vw] overflow-hidden [clip-path:polygon(0_0,100%_0,calc(100%_-_24px)_100%,0_100%)]"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(220px_100px_at_100%_100%,rgb(215_25_32/0.45),transparent_70%)]" />
+              <PunjabMap className="top-0.5 left-[100vw] h-[52px] [--pb-from:-34px] [--pb-to:34px]" />
+            </div>
+            <span
+              aria-hidden
+              className="absolute inset-y-0 -right-2 w-8 bg-gradient-to-b from-[#ff4a4f] to-brand [clip-path:polygon(24px_0,100%_0,8px_100%,0_100%)]"
+            />
+            <div className={`relative flex h-full origin-left items-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${stuck ? "scale-100" : "scale-[1.6]"}`}>
+              <Logo className="pointer-events-auto relative h-11 drop-shadow-[0_6px_12px_rgb(215_25_32/0.45)]" />
+            </div>
+          </div>
+        </div>
+      </div>
 
       <nav
         ref={navRef}
@@ -114,7 +147,7 @@ export function MainNav() {
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node)) setHover(null);
         }}
-        className="container-site relative flex h-16 items-center"
+        className={`container-site relative flex items-center transition-[height,max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${stuck ? "h-14 max-w-[2400px]" : "h-16"}`}
       >
         {/* ── Liquid pill ─────────────────────────────────────── */}
         <span
@@ -125,25 +158,14 @@ export function MainNav() {
           <span className="absolute inset-x-3 top-0 h-1/2 rounded-full bg-gradient-to-b from-white/40 to-transparent" />
         </span>
 
-        {/* ── Logo badge (only when stuck) ────────────────────── */}
-        <div
-          className={`relative flex shrink-0 items-center overflow-hidden transition-[max-width,margin,opacity] duration-300 ease-out ${
-            stuck ? "mr-3 max-w-[90px] py-1 pl-1 opacity-100 xl:mr-5" : "max-w-0 opacity-0"
-          }`}
-        >
-          <Link
-            href="/"
-            aria-label="Dot Punjab TV — home"
-            tabIndex={stuck ? 0 : -1}
-            aria-hidden={!stuck}
-            className="block rounded-[5px] shadow-[0_0_0_2px_#fff,0_0_0_3px_rgb(0_0_0/0.06),0_8px_18px_-8px_rgb(215_25_32/0.6)] transition-transform duration-300 hover:-translate-y-0.5"
-          >
-            <LogoMark className="block h-10 w-auto" />
-          </Link>
-        </div>
+        {/* Left side: room for the logo. Both sides grow equally, which centres the items. */}
+        <span
+          aria-hidden
+          className={`basis-0 transition-[flex-grow,min-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${stuck ? "min-w-[128px] grow" : "min-w-0 grow-0"}`}
+        />
 
         {/* ── Items ───────────────────────────────────────────── */}
-        <ul className={`flex min-w-0 flex-1 items-center ${stuck ? "justify-center gap-0.5 xl:gap-1.5" : "justify-between"}`}>
+        <ul className={`flex shrink-0 items-center justify-between transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${stuck ? "grow-0 2xl:gap-1" : "grow"}`}>
           {mainNav.map((item, idx) => {
             const active = idx === activeIdx;
             const lit = idx === target;
@@ -157,10 +179,10 @@ export function MainNav() {
                   }}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative z-10 flex h-11 items-center gap-1 rounded-full font-bold whitespace-nowrap transition-colors duration-300 xl:px-4 xl:text-[15px] ${
-                    stuck ? "px-2.5 text-[14px]" : "px-3.5 text-[15px]"
+                  className={`relative z-10 flex h-11 items-center gap-1 rounded-full font-bold whitespace-nowrap transition-[color,padding,font-size] duration-300 ${
+                    stuck ? "on-dark px-2 text-[13.5px] xl:px-2.5 xl:text-[14px] min-[1440px]:px-3" : "px-3.5 text-[15px] xl:px-4"
                   } ${
-                    lit ? "text-white" : "text-ink/70 hover:text-ink"
+                    lit ? "text-white" : stuck ? "text-white/85 hover:text-white" : "text-ink/70 hover:text-ink"
                   }`}
                 >
                   <T>{item.label}</T>
@@ -181,7 +203,7 @@ export function MainNav() {
 
                 {/* ── Mega panel (positioned to the whole capsule) ── */}
                 {items && (
-                  <div className="invisible absolute inset-x-0 top-full z-20 translate-y-2 pt-2 opacity-0 transition-[opacity,visibility,transform] duration-300 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100">
+                  <div className="invisible absolute inset-x-0 top-full z-20 translate-y-2 pt-2 mx-auto max-w-[1320px] px-3 opacity-0 transition-[opacity,visibility,transform] duration-300 group-focus-within/item:visible group-focus-within/item:translate-y-0 group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:translate-y-0 group-hover/item:opacity-100">
                     <div className="flex gap-3 rounded-[28px] border border-white/80 bg-white/90 p-3 shadow-[inset_0_1px_0_#fff,0_30px_60px_-20px_rgb(10_10_20/0.45),0_0_0_1px_rgb(0_0_0/0.05)] backdrop-blur-2xl backdrop-saturate-150">
                       {/* title tile */}
                       <div className="relative flex w-64 shrink-0 flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-[#fff0f0] to-white p-5 text-ink shadow-[inset_0_1px_0_#fff] ring-1 ring-brand/10">
@@ -247,31 +269,24 @@ export function MainNav() {
           })}
         </ul>
 
-        {/* ── Search + Join Free (only when stuck) ────────────── */}
+        {/* ── Far right (only when stuck): Search, Join Free, social icons ── */}
         <div
-          className={`relative flex shrink-0 items-center gap-2 overflow-hidden transition-[max-width,margin,opacity] duration-300 ease-out ${
-            stuck ? "ml-3 max-w-[240px] py-1 pr-1 opacity-100 xl:ml-4" : "max-w-0 opacity-0"
+          inert={!stuck}
+          className={`on-dark relative flex basis-0 items-center justify-end gap-2 transition-[flex-grow,min-width,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            stuck ? "min-w-[236px] grow opacity-100 min-[1360px]:min-w-[352px]" : "min-w-0 grow-0 overflow-hidden opacity-0"
           }`}
-          aria-hidden={!stuck}
         >
-          <Link
-            href="/search"
-            tabIndex={stuck ? 0 : -1}
-            aria-label="Search"
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink shadow-[inset_0_-2px_0_rgb(0_0_0/0.04),0_6px_16px_-8px_rgb(20_20_40/0.35)] ring-1 ring-black/[0.07] transition hover:bg-ink hover:text-white"
-          >
-            <Search className="size-[18px]" aria-hidden />
+          <Link href="/search" aria-label="Search" className="grid size-10 shrink-0 place-items-center rounded-full text-white transition hover:bg-white/15">
+            <Search className="size-5" strokeWidth={2.4} aria-hidden />
           </Link>
           <Link
             href="/membership"
-            tabIndex={stuck ? 0 : -1}
-            className={`group/join inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full pr-4 pl-4 xl:pr-1.5 text-[14px] font-extrabold whitespace-nowrap ${glossRed}`}
+            className={`hidden h-10 shrink-0 items-center rounded-full px-4 text-[13.5px] font-extrabold whitespace-nowrap min-[1360px]:inline-flex ${glossRed}`}
           >
             <T>Join Free</T>
-            <span className="hidden size-7 place-items-center rounded-full bg-white/20 xl:grid" aria-hidden>
-              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/join:rotate-45" />
-            </span>
           </Link>
+          <span aria-hidden className="h-6 w-px shrink-0 bg-white/20" />
+          <SocialLinks platforms={headerSocial} className="shrink-0 gap-1" itemClassName={stickyIcon} iconClassName="size-[21px]" />
         </div>
       </nav>
 

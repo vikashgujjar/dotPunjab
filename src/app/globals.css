@@ -463,6 +463,15 @@
   .nav-ripple > li:nth-child(5) { --n: 4; } .nav-ripple > li:nth-child(6) { --n: 5; } .nav-ripple > li:nth-child(7) { --n: 6; }
   .nav-ripple > li:nth-child(n + 8) { --n: 7; }
 
+  /* Looping Punjab map behind the header logo (components/header/PunjabMap) */
+  .pb-map { aspect-ratio: 275 / 308; transform: translate3d(var(--pb-to, 0), 0, 0); animation: pb-drift 18s ease-in-out infinite alternate; }
+  .pb-map-shape { position: absolute; inset: 0; overflow: hidden; opacity: 0.3; background: rgb(255 255 255 / 0.6); -webkit-mask: url("/brand/punjab-map.svg") center / 100% 100% no-repeat; mask: url("/brand/punjab-map.svg") center / 100% 100% no-repeat; }
+  .pb-map-shape::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 25%, #fff 50%, transparent 75%); transform: translateX(-100%); animation: pb-sweep 6s ease-in-out infinite; }
+  .pb-map-city { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 9999px; background: var(--color-brand-bright); animation: pb-city 3.6s ease-in-out infinite; }
+  @keyframes pb-drift { from { transform: translate3d(var(--pb-from, 0), 0, 0); } to { transform: translate3d(var(--pb-to, 0), 0, 0); } }
+  @keyframes pb-sweep { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+  @keyframes pb-city { 0%, 100% { transform: scale(0.7); opacity: 0.25; } 50% { transform: scale(1.3); opacity: 0.75; } }
+
   /* Reading-progress bar */
   .scroll-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; pointer-events: none; background: linear-gradient(90deg, var(--color-brand-deep), var(--color-brand-bright)); transform-origin: 0 50%; transform: scaleX(0); display: none; }
   @supports (animation-timeline: scroll()) {
@@ -497,6 +506,7 @@ html[data-lang="hi"] .lang-notice { display: block; }
   .hero-drift { animation: none !important; transform: none; }
   .hero-sweep { display: none; }
   .spotlight { animation: none !important; }
+  .pb-map, .pb-map-shape::after, .pb-map-city { animation: none !important; }
   .play-ring::before { animation: none !important; opacity: 0; }
   .ticket:hover, .ticket:focus-within { transform: none; }
 }

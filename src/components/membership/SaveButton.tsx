@@ -10,7 +10,7 @@ const glossRed =
 /**
  * Save / Watchlist button — "Liquid Glass" theme (Tailwind only).
  *
- * Saving needs a free Dot Punjab Club account (brief §06). Membership is
+ * Saving needs a free DOT Punjab TV Club account (brief §06). Membership is
  * connected to the Laravel API in Phase 4, so for now the button explains
  * that and links to sign-up instead of pretending to save.
  *
@@ -23,12 +23,15 @@ export function SaveButton({
   variant = "icon",
   tone = "light",
   className = "",
+  popupClassName = "",
 }: {
   kind?: "story" | "video" | "watchlist";
   title: string;
   variant?: "icon" | "button";
   tone?: "light" | "dark";
   className?: string;
+  /** Repositions the pop-up, e.g. to fit inside a narrow scrolling card. */
+  popupClassName?: string;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -96,7 +99,7 @@ export function SaveButton({
         inert={!open}
         className={`absolute right-0 bottom-full z-30 mb-3 w-72 origin-bottom-right rounded-[22px] bg-white/90 p-4 text-left text-ink shadow-[inset_0_1px_0_#fff,0_24px_50px_-20px_rgb(10_10_20/0.5),0_0_0_1px_rgb(0_0_0/0.06)] backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible translate-y-2 scale-95 opacity-0"
-        }`}
+        } ${popupClassName}`}
       >
         <button
           type="button"
@@ -113,7 +116,7 @@ export function SaveButton({
           <div>
             <p className="text-[15px] font-extrabold tracking-[-0.01em]">{kind === "watchlist" ? "Build your watchlist" : "Save it for later"}</p>
             <p className="mt-1 text-[13px] leading-snug text-ink/60">
-              Join the Dot Punjab Club free to save stories, videos and movies across your devices.
+              Join the DOT Punjab TV Club free to save stories, videos and movies across your devices.
             </p>
           </div>
         </div>

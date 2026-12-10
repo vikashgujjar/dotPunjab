@@ -8,14 +8,15 @@ import { TrInput } from "@/components/i18n/TrInput";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { MainNav } from "./MainNav";
 import { MobileHeader } from "./MobileHeader";
+import { PunjabMap } from "./PunjabMap";
 
 /**
  * Shared header — "Nameplate + Command Bar" layout (Tailwind only).
  *
  *  ┌──────────────────────────╲──────────────────────────────────────────┐
  *  │  DARK NAMEPLATE           ╲  ● BREAKING  01 Link  02 Link …  ਪੰ|हि|En  ◎◎◎ │
- *  │  [LOGO]  NEWS. CULTURE.    ╲ ─────────────────────────────────────── │
- *  │          ENTERTAINMENT.     ╲ (🔍 Search stories…        [Search])  [Join Free ↗] │
+ *  │  [LOGO]  Story Behind      ╲ ─────────────────────────────────────── │
+ *  │          Every DOT          ╲ (🔍 Search stories…        [Search])  [Join Free ↗] │
  *  └──────────────────────────────╲──────────────────────────────────────┘
  *
  *  - Left: a dark glossy nameplate tile with a slanted edge and a red
@@ -55,13 +56,15 @@ export function SiteHeader() {
               className="absolute inset-y-0 -right-3 -z-10 w-16 bg-gradient-to-b from-[#ff4a4f] to-brand [clip-path:polygon(52px_0,100%_0,12px_100%,0_100%)]"
             />
 
+            {/* looping Punjab map behind the logo; it stops before the slogan so "DOT" stays readable */}
+            <PunjabMap className="top-1 left-0 -z-10 h-[140px] [--pb-from:-72px] [--pb-to:42px]" />
+
             <Logo className="relative h-[84px] shrink-0 drop-shadow-[0_10px_22px_rgb(215_25_32/0.55)]" />
-            <p className="font-display text-[1.45rem] leading-[1.02] font-extrabold tracking-[-0.01em] text-white uppercase xl:text-[1.65rem]">
-              <T>News. Culture.</T>
+            {/* Brand slogan: kept in English in every interface language */}
+            <p lang="en" className="relative font-display text-[1.55rem] leading-[1.05] font-extrabold tracking-[-0.01em] whitespace-nowrap text-white xl:text-[1.75rem]">
+              Story Behind
               <br />
-              <span className="bg-gradient-to-r from-[#ff6a5a] via-brand-bright to-orange-300 bg-clip-text text-transparent">
-                <T>Entertainment.</T>
-              </span>
+              Every <span className="text-brand">DOT</span>
             </p>
           </div>
 
@@ -81,7 +84,8 @@ export function SiteHeader() {
                   <T>Breaking</T>
                 </Link>
 
-                <nav aria-label="Quick links" className="min-w-0">
+                {/* Below 1280px there is no room beside the languages; the same links are in the main menu */}
+                <nav aria-label="Quick links" className="hidden min-w-0 xl:block">
                   <ul className="flex items-center gap-5 font-semibold">
                     {quickLinks
                       .filter((l) => l.href !== "/breaking-news")
@@ -162,7 +166,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Sentinel: when it scrolls out of view, the sticky nav shows its compact logo */}
+      {/* Sentinel: when it scrolls out of view, the nav turns into the compact black bar */}
       <div id="masthead-end" data-site-chrome aria-hidden className="hidden h-px lg:block" />
       <MainNav />
     </>

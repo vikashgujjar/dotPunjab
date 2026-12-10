@@ -1,6 +1,6 @@
 /**
  * Shared Tailwind class strings for the glossy homepage look
- * (the same values used in FeaturedCarousel and MovieBanner).
+ * (the same values used in HeadlinesCarousel and MovieBanner).
  */
 
 /** Glossy red surface: pills, rank chips, icon bubbles. */

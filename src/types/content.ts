@@ -109,6 +109,16 @@ export interface Song {
   note: string;
 }
 
+/** A new song with its music video (homepage "Latest Punjabi Music Releases This Week"). */
+export interface MusicRelease {
+  id: number;
+  title: string;
+  artist: string;
+  artwork: Photo;
+  releasedAt: string; // ISO date
+  videoUrl: string;
+}
+
 export interface Chart<T> {
   language: ChartLanguage;
   kind: "movies" | "songs";

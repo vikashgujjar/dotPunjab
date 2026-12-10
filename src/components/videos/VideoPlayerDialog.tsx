@@ -58,10 +58,10 @@ export function VideoPlayerDialog({
           >
             {playing && canEmbed ? (
               <iframe
-                src={video.embedUrl}
+                src={`${video.embedUrl}${video.embedUrl?.includes("?") ? "&" : "?"}autoplay=1&rel=0&playsinline=1`}
                 title={video.title}
                 className="absolute inset-0 size-full"
-                allow="encrypted-media; picture-in-picture; fullscreen"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 onError={() => setEmbedFailed(true)}
               />
             ) : (
@@ -117,8 +117,7 @@ export function VideoPlayerDialog({
             <h2 className="headline text-[1.5rem]">{video.title}</h2>
             {video.description && <p className="text-sm leading-relaxed text-white/75">{video.description}</p>}
             <p className="text-xs text-white/60">
-              {video.category}
-              {video.durationSeconds ? ` · ${formatDuration(video.durationSeconds)}` : ""}
+              {[video.category, formatDuration(video.durationSeconds)].filter(Boolean).join(" · ")}
             </p>
             <a
               href={video.postUrl}
